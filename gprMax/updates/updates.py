@@ -159,7 +159,10 @@ class Updates(Generic[GridType], ABC):
     def update_impedance_surfaces(self) -> None:
         """Apply sparse surface-impedance corrections to boundary E edges."""
 
-        pass
+        if getattr(self.grid, "impedance_surfaces", None) is not None:
+            raise NotImplementedError(
+                "Surface impedance updates are not supported on this backend."
+            )
 
     @abstractmethod
     def update_electric_b(self) -> None:
